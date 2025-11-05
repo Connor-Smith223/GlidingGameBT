@@ -1,3 +1,6 @@
+using NUnit.Framework;
+using System;
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.SceneManagement;
@@ -9,6 +12,8 @@ public class MenuHandler : MonoBehaviour
     public TextMeshProUGUI FurthestFlight;
     public TextMeshProUGUI LongestFlight;
     public TextMeshProUGUI HighestAltitudeReached;
+
+    public List<GameObject> MenuPages = new List<GameObject>();
 
     private void Start()
     {
@@ -36,6 +41,42 @@ public class MenuHandler : MonoBehaviour
         {
             PlayerPrefs.SetFloat("HighestAltitudeReached", 0);
         }
+
+        SetPage(0);
+    }
+
+    public void SetPage(int PageIndex)
+    {
+        foreach (GameObject Page in MenuPages)
+        {
+            Page.SetActive(false);
+        }
+
+        MenuPages[PageIndex].SetActive(true);
+    }
+
+    public void SetStats()
+    {
+        TimeSpan FormattedFlightTime = TimeSpan.FromSeconds(PlayerPrefs.GetFloat("FlightTime"));
+        FlightTime.text = FormattedFlightTime.Hours + "h " + FormattedFlightTime.Minutes + "m";
+
+        float DistanceFlownF = Mathf.Round(PlayerPrefs.GetFloat("DistanceFlown") / 100) / 10;
+        float FurthestFlightF = Mathf.Round(PlayerPrefs.GetFloat("FurthestFlight") / 100) / 10;
+
+        DistanceFlown.text = DistanceFlownF.ToString() + "km";
+        FurthestFlight.text = FurthestFlightF.ToString() + "km";
+
+        TimeSpan FormattedLongestFlight = TimeSpan.FromSeconds(PlayerPrefs.GetFloat("LongestFlight"));
+        LongestFlight.text = FormattedLongestFlight.Hours + "h " + FormattedLongestFlight.Minutes + "m";
+
+        float HighestAlt = Mathf.Round(PlayerPrefs.GetFloat("HighestAltitudeReached"));
+
+        HighestAltitudeReached.text = HighestAlt.ToString() + "ft";
+    }
+
+    public void Return()
+    {
+        SetPage(0);
     }
 
     public void Play()
@@ -45,12 +86,13 @@ public class MenuHandler : MonoBehaviour
 
     public void Stats()
     {
-
+        SetPage(1);
+        SetStats();
     }
 
     public void Settings()
     {
-
+        SetPage(2);
     }
 
     public void Exit()

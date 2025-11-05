@@ -197,7 +197,7 @@ public class Environment : MonoBehaviour
         {
             Updraft += ThermalStrength(Position);
             Updraft += SlopeStrength(Position, new Vector2(WindX, WindY) * MaxWindSpeed);
-            Updraft += WaveStrength(Position, new Vector2(WindX, WindY) * MaxWindSpeed);
+            //Updraft += WaveStrength(Position, new Vector2(WindX, WindY) * MaxWindSpeed);
         }
 
         return new Vector3(WindX * MaxWindSpeed, Updraft, WindY * MaxWindSpeed);
