@@ -1,4 +1,5 @@
 {
+    "version": 1,
     "name": "InputSystem_Actions",
     "maps": [
         {
@@ -1015,9 +1016,9 @@
                 },
                 {
                     "name": "Yaw",
-                    "type": "Button",
+                    "type": "PassThrough",
                     "id": "06326d6e-faa1-4fdf-918a-7ff677b317c4",
-                    "expectedControlType": "",
+                    "expectedControlType": "Axis",
                     "processors": "",
                     "interactions": "",
                     "initialStateCheck": false
@@ -1063,7 +1064,7 @@
                     "isPartOfComposite": false
                 },
                 {
-                    "name": "negative",
+                    "name": "Positive",
                     "id": "05ab3ed4-a01d-4cba-adb1-d70a18d99037",
                     "path": "<Keyboard>/w",
                     "interactions": "",
@@ -1074,7 +1075,7 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "positive",
+                    "name": "Negative",
                     "id": "5b0dc2f0-db02-4c8c-8568-24732a3baf96",
                     "path": "<Keyboard>/s",
                     "interactions": "",
@@ -1083,6 +1084,17 @@
                     "action": "Pitch",
                     "isComposite": false,
                     "isPartOfComposite": true
+                },
+                {
+                    "name": "",
+                    "id": "478d077a-0364-4669-9d4c-f249f78864a1",
+                    "path": "<HID::VKB-Sim (C) Alex Oz 2023  VKBsim Gladiator EVO R  >/stick/y",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Pitch",
+                    "isComposite": false,
+                    "isPartOfComposite": false
                 },
                 {
                     "name": "1D Axis",
@@ -1118,37 +1130,15 @@
                     "isPartOfComposite": true
                 },
                 {
-                    "name": "1D Axis",
-                    "id": "82f045f0-0835-4c87-bea4-2301afabe15c",
-                    "path": "1DAxis",
+                    "name": "",
+                    "id": "0a2f0efd-7b60-4fc6-99f3-8467874503a9",
+                    "path": "<HID::VKB-Sim (C) Alex Oz 2023  VKBsim Gladiator EVO R  >/stick/x",
                     "interactions": "",
                     "processors": "",
                     "groups": "",
-                    "action": "Yaw",
-                    "isComposite": true,
+                    "action": "Roll",
+                    "isComposite": false,
                     "isPartOfComposite": false
-                },
-                {
-                    "name": "negative",
-                    "id": "3c30b8f5-edf8-4c99-89e3-19b365bcc3cc",
-                    "path": "<Keyboard>/e",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Yaw",
-                    "isComposite": false,
-                    "isPartOfComposite": true
-                },
-                {
-                    "name": "positive",
-                    "id": "6f9f6d80-bd9e-4ed1-8a0f-2a7e3f89cd3a",
-                    "path": "<Keyboard>/q",
-                    "interactions": "",
-                    "processors": "",
-                    "groups": "",
-                    "action": "Yaw",
-                    "isComposite": false,
-                    "isPartOfComposite": true
                 },
                 {
                     "name": "1D Axis",
@@ -1224,6 +1214,17 @@
                     "processors": "",
                     "groups": "",
                     "action": "ResetTrim",
+                    "isComposite": false,
+                    "isPartOfComposite": false
+                },
+                {
+                    "name": "",
+                    "id": "2dde2bf5-5db2-4551-bbb3-0c4f9ac43777",
+                    "path": "<HID::VKB-Sim (C) Alex Oz 2023  VKBsim Gladiator EVO R  >/rz",
+                    "interactions": "",
+                    "processors": "",
+                    "groups": "",
+                    "action": "Yaw",
                     "isComposite": false,
                     "isPartOfComposite": false
                 }

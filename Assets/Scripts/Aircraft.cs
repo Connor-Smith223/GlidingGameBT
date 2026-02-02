@@ -63,7 +63,7 @@ public class Aircraft : MonoBehaviour
         Trim += new Vector3(TrimPitch.ReadValue<float>(), 0, TrimRoll.ReadValue<float>()) * Time.deltaTime * 0.1f;
         Trim = new Vector3(Mathf.Clamp(Trim.x, -1, 1), 0, Mathf.Clamp(Trim.z, -1, 1));
 
-        Vector3 ControlAxis = new Vector3(Pitch.ReadValue<float>(), Yaw.ReadValue<float>(), Roll.ReadValue<float>()) + Trim;
+        Vector3 ControlAxis = new Vector3(-Pitch.ReadValue<float>(), Yaw.ReadValue<float>(), Roll.ReadValue<float>()) + Trim;
 
         foreach (Wing ControlSurface in ControlSurfaces)
         {
