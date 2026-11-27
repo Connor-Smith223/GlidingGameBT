@@ -8,6 +8,6 @@ public class NoseWheel : MonoBehaviour
     // Update is called once per frame
     void Update()
     {
-        transform.localEulerAngles = new Vector3(0, -Rotation * SteeringAngle, 0);
+        GetComponent<WheelCollider>().steerAngle = -Rotation * SteeringAngle;
     }
 }

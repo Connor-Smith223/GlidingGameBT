@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using Unity.VisualScripting;
 using UnityEngine;
 using UnityEngine.InputSystem;
+using UnityEngine.UIElements;
 using static Globals;
 
 public class Aircraft : MonoBehaviour
@@ -16,6 +17,8 @@ public class Aircraft : MonoBehaviour
 
     [HideInInspector] public InputAction Throttle;
 
+    [HideInInspector] public InputAction Brake;
+
     [HideInInspector] public InputAction TrimPitch;
     [HideInInspector] public InputAction TrimRoll;
     [HideInInspector] public InputAction ResetTrim;
@@ -29,6 +32,8 @@ public class Aircraft : MonoBehaviour
         Yaw = InputSystem.actions.FindAction("Yaw");
 
         Throttle = InputSystem.actions.FindAction("Throttle");
+
+        Brake = InputSystem.actions.FindAction("Brake");
 
         TrimPitch = InputSystem.actions.FindAction("TrimPitch");
         TrimRoll = InputSystem.actions.FindAction("TrimRoll");
@@ -62,7 +67,7 @@ public class Aircraft : MonoBehaviour
 
     private void FixedUpdate()
     {
-        rb.linearVelocity -= new Vector3(0, Gravity, 0) * Scale * UpdateTime;
+        rb.linearVelocity -= new Vector3(0, Gravity, 0) * Globals.Scale * UpdateTime;
 
         Trim += new Vector3(TrimPitch.ReadValue<float>(), 0, TrimRoll.ReadValue<float>()) * Time.deltaTime * 0.1f;
         Trim = new Vector3(Mathf.Clamp(Trim.x, -1, 1), 0, Mathf.Clamp(Trim.z, -1, 1));
@@ -71,6 +76,24 @@ public class Aircraft : MonoBehaviour
         GetComponentInChildren<NoseWheel>().Rotation = Yaw.ReadValue<float>();
 
         Vector3 ControlAxis = new Vector3(-Pitch.ReadValue<float>(), Yaw.ReadValue<float>(), Roll.ReadValue<float>()) + Trim;
+
+        foreach (WheelCollider Collider in GetComponentsInChildren<WheelCollider>())
+        {
+            Collider.GetWorldPose(out Vector3 Position, out Quaternion Rotation);
+
+            Collider.transform.GetChild(0).transform.position = Position;
+            Collider.transform.GetChild(0).transform.rotation = Rotation;
+
+            Collider.motorTorque = 1;
+
+            if (Brake.IsPressed())
+            {
+                Collider.brakeTorque = 1000000;
+            } else
+            {
+                Collider.brakeTorque = 0;
+            }
+        }
 
         foreach (Wing ControlSurface in ControlSurfaces)
         {
