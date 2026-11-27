@@ -84,7 +84,7 @@ public class Aircraft : MonoBehaviour
             Collider.transform.GetChild(0).transform.position = Position;
             Collider.transform.GetChild(0).transform.rotation = Rotation;
 
-            Collider.motorTorque = 1;
+            Collider.motorTorque = 0.01f;
 
             if (Brake.IsPressed())
             {
