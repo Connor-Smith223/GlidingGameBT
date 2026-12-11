@@ -23,6 +23,7 @@ public class Aircraft : MonoBehaviour
     [HideInInspector] public InputAction TrimRoll;
     [HideInInspector] public InputAction ResetTrim;
 
+    public Brain BehaviourTreeBrain;
     private Vector3 Trim;
 
     private void Start()
