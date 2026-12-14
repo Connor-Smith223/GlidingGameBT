@@ -16,7 +16,7 @@ public class CorrectYawCentreline : Leaf
 
     public override State Activate()
     {
-        float CentrelineOffset = Blackboard.AircraftTransform.InverseTransformPoint(Blackboard.TouchdownMarker.transform.position).x;
+        float CentrelineOffset = Blackboard.TouchdownMarker.InverseTransformPoint(Blackboard.AircraftTransform.position).x;
 
         float YawAngle = YawAngleController.CalculateDifference(CentrelineOffset);
 
@@ -25,7 +25,7 @@ public class CorrectYawCentreline : Leaf
 
         float YawDifference = YawAngle - MyYaw;
 
-        print(YawDifference);
+        print(CentrelineOffset);
 
         Blackboard.Yaw = YawController.CalculateDifference(-YawDifference);
 
