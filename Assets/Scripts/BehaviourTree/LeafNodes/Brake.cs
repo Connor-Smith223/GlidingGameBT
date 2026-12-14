@@ -11,7 +11,7 @@ public class Brake : Leaf
 
     public override State Activate()
     {
-
+        Blackboard.Braking = true;
 
         return CurrentState;
     }

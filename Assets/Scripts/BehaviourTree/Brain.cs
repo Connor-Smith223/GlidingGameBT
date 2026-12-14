@@ -9,16 +9,65 @@ public class Brain : MonoBehaviour
 {
     public Node RootNode;
 
-    public float Altitude;
-    public float Speed;
+    // Inputs
+    [HideInInspector] public bool WheelContact;
+    [HideInInspector] public float Altitude;
+    [HideInInspector] public float Speed;
+    [HideInInspector] public float RunwayAngleError;
+    [HideInInspector] public Vector3 WaypointVector;
+    [HideInInspector] public Vector3 Velocity;
 
-    public Vector3 WaypointVector;
+    // Variables
+    [Header("Variables")]
+    public float LandingSpeed;
+    public float CruiseSpeed;
+    public float AlignAngle;
+    public float WaypointAltitude;
+    public float WaypointDistance;
+    public float ClimbAngle;
+    public float DescentAngle;
+    public float RollAngle;
 
+    // PID Variables
+    [Header("PIDs")]
+    public Vector3 LandingSpeedPID;
+    public Vector3 CruiseSpeedPID;
+    public Vector3 WaypointPitchAnglePID;
+    public Vector3 WaypointPitchControlPID;
+    public Vector3 WaypointRollAnglePID;
+    public Vector3 WaypointRollControlPID;
+
+    public Vector3 VerticalVelocityPID;
+    public Vector3 DescentRollAnglePID;
+    public Vector3 DescentRollControlPID;
+
+    // Info
+    [Header("References")]
+    public Transform TouchdownMarker;
     public Transform AircraftTransform;
 
-    public float RunwayAngleError;
+    // Outputs
+    [HideInInspector] public bool Braking;
+    [HideInInspector] public float Pitch;
+    [HideInInspector] public float Yaw;
+    [HideInInspector] public float Roll;
+    [HideInInspector] public float Throttle;
 
-    public Transform RunwayMarker;
+    private void Start()
+    {
+        WaypointVector = TouchdownMarker.position + TouchdownMarker.forward * WaypointDistance + new Vector3(0, WaypointAltitude, 0);
+    }
 
-    public bool WheelContact;
+    public void Process()
+    {
+        Braking = false;
+        Pitch = 0;
+        Yaw = 0;
+        Roll = 0;
+        Throttle = 0;
+        Velocity = GetComponentInParent<Rigidbody>().linearVelocity;
+        Speed = (Velocity.magnitude / Globals.Scale) * 1.94384f;
+
+        RootNode.Activate();
+    }
 }

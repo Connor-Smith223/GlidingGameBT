@@ -11,7 +11,7 @@ public class Grounded : Leaf
 
     public override State Activate()
     {
-
+        return State.Fail;
 
         return CurrentState;
     }

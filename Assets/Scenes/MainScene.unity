@@ -1415,7 +1415,7 @@ MonoBehaviour:
   DragAmount: 1
   CriticalAngle: 20
   DeflectionAngle: 10
-  DeflectionSpeed: 5
+  DeflectionSpeed: 1
   ControlAxis: {x: 1, y: 0, z: 0}
 --- !u!1 &330585543
 GameObject:
@@ -1599,7 +1599,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc1001b5c086236448ec65b8b281724a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inverter
-  Children: []
+  Children:
+  - {fileID: 838926421}
   CurrentState: 0
 --- !u!1 &379075717
 GameObject:
@@ -1969,6 +1970,37 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 415315706}
   m_CullTransparentMesh: 1
+--- !u!1 &415348316
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 415348317}
+  m_Layer: 0
+  m_Name: TouchdownMarker
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &415348317
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 415348316}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0.4237}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1744531930}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &451536966
 GameObject:
   m_ObjectHideFlags: 0
@@ -2817,7 +2849,7 @@ MonoBehaviour:
   DragAmount: 1
   CriticalAngle: 20
   DeflectionAngle: 5
-  DeflectionSpeed: 5
+  DeflectionSpeed: 1
   ControlAxis: {x: 0, y: 0, z: -1}
 --- !u!1001 &624856564
 PrefabInstance:
@@ -3334,7 +3366,7 @@ WheelCollider:
   m_Center: {x: 0, y: 0, z: 0}
   m_Radius: 0.1
   m_SuspensionSpring:
-    spring: 1000
+    spring: 20000
     damper: 4500
     targetPosition: 0.5
   m_SuspensionDistance: 0.3
@@ -3919,13 +3951,36 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Brain
   RootNode: {fileID: 1213957402}
+  WheelContact: 0
   Altitude: 0
   Speed: 0
-  AzimuthToWaypoint: 0
-  DistanceToWaypoint: 0
-  WaypointAltitude: 0
   RunwayAngleError: 0
-  RunwayMarker: {fileID: 0}
+  WaypointVector: {x: 0, y: 0, z: 0}
+  Velocity: {x: 0, y: 0, z: 0}
+  LandingSpeed: 80
+  CruiseSpeed: 100
+  AlignAngle: 15
+  WaypointAltitude: 250
+  WaypointDistance: 1300
+  ClimbAngle: 15
+  DescentAngle: 15
+  RollAngle: 45
+  LandingSpeedPID: {x: 0.1, y: 0, z: 0}
+  CruiseSpeedPID: {x: 0.1, y: 0, z: 0}
+  WaypointPitchAnglePID: {x: 2, y: 0, z: 0}
+  WaypointPitchControlPID: {x: -0.3, y: 0, z: -0.3}
+  WaypointRollAnglePID: {x: 4, y: 0, z: 0}
+  WaypointRollControlPID: {x: 0.1, y: 0, z: 0.25}
+  VerticalVelocityPID: {x: 0.1, y: 0, z: 0.1}
+  DescentRollAnglePID: {x: 4, y: 0, z: 0}
+  DescentRollControlPID: {x: 0.1, y: 0, z: 0.25}
+  TouchdownMarker: {fileID: 415348317}
+  AircraftTransform: {fileID: 2112089632}
+  Braking: 0
+  Pitch: 0
+  Yaw: 0
+  Roll: 0
+  Throttle: 0
 --- !u!1 &889439336
 GameObject:
   m_ObjectHideFlags: 0
@@ -4048,6 +4103,7 @@ Transform:
   m_Children:
   - {fileID: 1675646927}
   - {fileID: 625904000}
+  - {fileID: 1916497764}
   m_Father: {fileID: 736565645}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!114 &921347776
@@ -4065,6 +4121,7 @@ MonoBehaviour:
   Children:
   - {fileID: 1675646928}
   - {fileID: 625904001}
+  - {fileID: 1916497765}
   CurrentState: 0
 --- !u!1 &953301615
 GameObject:
@@ -4322,7 +4379,7 @@ MonoBehaviour:
   DragAmount: 1
   CriticalAngle: 20
   DeflectionAngle: 5
-  DeflectionSpeed: 5
+  DeflectionSpeed: 1
   ControlAxis: {x: 0, y: 0, z: 1}
 --- !u!1 &1132128445
 GameObject:
@@ -4770,7 +4827,8 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: cc1001b5c086236448ec65b8b281724a, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Inverter
-  Children: []
+  Children:
+  - {fileID: 453779011}
   CurrentState: 0
 --- !u!1 &1263958448
 GameObject:
@@ -5184,7 +5242,7 @@ MonoBehaviour:
   DragAmount: 1
   CriticalAngle: 20
   DeflectionAngle: 10
-  DeflectionSpeed: 5
+  DeflectionSpeed: 1
   ControlAxis: {x: 0, y: -1, z: 0}
 --- !u!1 &1505743103
 GameObject:
@@ -5826,7 +5884,8 @@ Transform:
   m_LocalPosition: {x: 75.8, y: 7, z: 21.3}
   m_LocalScale: {x: 25, y: 0.1, z: 300}
   m_ConstrainProportionsScale: 0
-  m_Children: []
+  m_Children:
+  - {fileID: 415348317}
   m_Father: {fileID: 1198141097}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!65 &1744531931
@@ -6491,6 +6550,52 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 92a4382d05803c94f9ee80b474c4bf32, type: 3}
   m_Name: 
   m_EditorClassIdentifier: '::'
+  Children: []
+  CurrentState: 0
+--- !u!1 &1916497763
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1916497764}
+  - component: {fileID: 1916497765}
+  m_Layer: 0
+  m_Name: CorrectCruiseSpeed
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1916497764
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916497763}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 921347775}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1916497765
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1916497763}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d856dabbcc4d9584d9f81066e478aa6b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::CorrectCruiseSpeed
   Children: []
   CurrentState: 0
 --- !u!1 &1918854722
@@ -7258,8 +7363,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2112089631}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: -559.91, y: 144.97, z: -554.31}
+  m_LocalRotation: {x: -0, y: 0.65039223, z: -0, w: 0.75959855}
+  m_LocalPosition: {x: -536.81366, y: 265.9, z: 432.17664}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -7267,7 +7372,7 @@ Transform:
   - {fileID: 714047704}
   - {fileID: 330585546}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 81.142, z: 0}
 --- !u!54 &2112089633
 Rigidbody:
   m_ObjectHideFlags: 0
@@ -7316,6 +7421,7 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
+    m_Priority: 0
   Roll:
     m_Name: 
     m_Type: 0
@@ -7325,6 +7431,7 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
+    m_Priority: 0
   Yaw:
     m_Name: 
     m_Type: 0
@@ -7334,6 +7441,7 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
+    m_Priority: 0
   Throttle:
     m_Name: 
     m_Type: 0
@@ -7343,6 +7451,7 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
+    m_Priority: 0
   Brake:
     m_Name: 
     m_Type: 0
@@ -7352,6 +7461,7 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
+    m_Priority: 0
   TrimPitch:
     m_Name: 
     m_Type: 0
@@ -7361,6 +7471,7 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
+    m_Priority: 0
   TrimRoll:
     m_Name: 
     m_Type: 0
@@ -7370,6 +7481,7 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
+    m_Priority: 0
   ResetTrim:
     m_Name: 
     m_Type: 0
@@ -7379,7 +7491,9 @@ MonoBehaviour:
     m_Interactions: 
     m_SingletonActionBindings: []
     m_Flags: 0
-  BehaviourTreeBrain: {fileID: 0}
+    m_Priority: 0
+  BehaviourTreeBrain: {fileID: 870216774}
+  BehaviourTreeControl: 1
 --- !u!114 &2112089635
 MonoBehaviour:
   m_ObjectHideFlags: 0
