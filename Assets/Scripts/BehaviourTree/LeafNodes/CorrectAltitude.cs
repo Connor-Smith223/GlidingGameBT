@@ -27,8 +27,6 @@ public class CorrectAltitude : Leaf
 
         Blackboard.Pitch = PitchController.CalculateDifference(PitchDifference);
 
-        print(PitchDifference);
-
         return CurrentState;
     }
 }

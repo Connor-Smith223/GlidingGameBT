@@ -21,6 +21,8 @@ public class PIDController
 
     public float CalculateDifference(float Difference)
     {
+        IntegralValue = Mathf.Clamp(IntegralValue, -1, 1);
+
         float ProportionalResponse = Difference * PID.x;
         float IntegralResponse = IntegralValue + (Difference * PID.y);
         float DerivativeResponse = (Difference - DerivativeValue) * PID.z;

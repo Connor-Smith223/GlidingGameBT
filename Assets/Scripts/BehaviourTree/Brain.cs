@@ -27,6 +27,7 @@ public class Brain : MonoBehaviour
     public float ClimbAngle;
     public float DescentAngle;
     public float RollAngle;
+    public float DescentCentrePower;
 
     // PID Variables
     [Header("PIDs")]
@@ -40,6 +41,9 @@ public class Brain : MonoBehaviour
     public Vector3 VerticalVelocityPID;
     public Vector3 DescentRollAnglePID;
     public Vector3 DescentRollControlPID;
+
+    public Vector3 RollingYawAnglePID;
+    public Vector3 RollingYawControlPID;
 
     // Info
     [Header("References")]

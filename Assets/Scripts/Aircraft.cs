@@ -76,6 +76,8 @@ public class Aircraft : MonoBehaviour
         float ThrottleOutput = Throttle.ReadValue<float>();
         float YawOutput = Yaw.ReadValue<float>();
 
+        GetComponentInChildren<Engine>().Throttle += ThrottleOutput * Time.deltaTime;
+
         Vector3 ControlAxis = new Vector3(-Pitch.ReadValue<float>(), Yaw.ReadValue<float>(), Roll.ReadValue<float>());
 
         Trim += new Vector3(TrimPitch.ReadValue<float>(), 0, TrimRoll.ReadValue<float>()) * Time.deltaTime * 0.1f;
@@ -85,14 +87,15 @@ public class Aircraft : MonoBehaviour
         {
             BehaviourTreeBrain.Process();
 
-            ThrottleOutput = BehaviourTreeBrain.Throttle;
+            GetComponentInChildren<Engine>().Throttle = BehaviourTreeBrain.Throttle;
             YawOutput = BehaviourTreeBrain.Yaw;
 
             ControlAxis = new Vector3(-BehaviourTreeBrain.Pitch, BehaviourTreeBrain.Yaw, BehaviourTreeBrain.Roll);
         }
 
-        GetComponentInChildren<Engine>().Throttle += ThrottleOutput * Time.deltaTime;
         GetComponentInChildren<NoseWheel>().Rotation = YawOutput;
+
+        BehaviourTreeBrain.WheelContact = false;
 
         foreach (WheelCollider Collider in GetComponentsInChildren<WheelCollider>())
         {
@@ -103,7 +106,9 @@ public class Aircraft : MonoBehaviour
 
             Collider.motorTorque = 0.01f;
 
-            if (Brake.IsPressed())
+            if (Collider.isGrounded) BehaviourTreeBrain.WheelContact = true;
+
+            if (Brake.IsPressed() || BehaviourTreeBrain.Braking)
             {
                 Collider.brakeTorque = 1000000;
             } else

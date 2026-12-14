@@ -2799,7 +2799,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 728313970f9606042a42177f26e41783, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sequence
-  Children: []
+  Children:
+  - {fileID: 237684512}
+  - {fileID: 1079912816}
   CurrentState: 0
 --- !u!1 &617200804
 GameObject:
@@ -3301,6 +3303,7 @@ Transform:
   m_LocalScale: {x: 1, y: 1, z: 1}
   m_ConstrainProportionsScale: 0
   m_Children:
+  - {fileID: 1206143289}
   - {fileID: 1247308079}
   - {fileID: 921347775}
   m_Father: {fileID: 1213957401}
@@ -3318,6 +3321,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Sequence
   Children:
+  - {fileID: 1206143290}
   - {fileID: 1247308080}
   - {fileID: 921347776}
   CurrentState: 0
@@ -3959,21 +3963,24 @@ MonoBehaviour:
   Velocity: {x: 0, y: 0, z: 0}
   LandingSpeed: 80
   CruiseSpeed: 100
-  AlignAngle: 15
-  WaypointAltitude: 250
+  AlignAngle: 30
+  WaypointAltitude: 200
   WaypointDistance: 1300
   ClimbAngle: 15
   DescentAngle: 15
   RollAngle: 45
+  DescentCentrePower: 75
   LandingSpeedPID: {x: 0.1, y: 0, z: 0}
   CruiseSpeedPID: {x: 0.1, y: 0, z: 0}
   WaypointPitchAnglePID: {x: 2, y: 0, z: 0}
   WaypointPitchControlPID: {x: -0.3, y: 0, z: -0.3}
-  WaypointRollAnglePID: {x: 4, y: 0, z: 0}
+  WaypointRollAnglePID: {x: 2, y: 0, z: 1}
   WaypointRollControlPID: {x: 0.1, y: 0, z: 0.25}
-  VerticalVelocityPID: {x: 0.1, y: 0, z: 0.1}
-  DescentRollAnglePID: {x: 4, y: 0, z: 0}
-  DescentRollControlPID: {x: 0.1, y: 0, z: 0.25}
+  VerticalVelocityPID: {x: 0.1, y: 0.02, z: 0.3}
+  DescentRollAnglePID: {x: 2, y: 0, z: 4}
+  DescentRollControlPID: {x: 0.1, y: 0, z: 1}
+  RollingYawAnglePID: {x: 4, y: 0, z: 0}
+  RollingYawControlPID: {x: 0.2, y: 0, z: 0}
   TouchdownMarker: {fileID: 415348317}
   AircraftTransform: {fileID: 2112089632}
   Braking: 0
@@ -4730,6 +4737,54 @@ Transform:
   - {fileID: 836262223}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!1 &1206143288
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1206143289}
+  - component: {fileID: 1206143290}
+  m_Layer: 0
+  m_Name: Inverter
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1206143289
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206143288}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 1927218870}
+  m_Father: {fileID: 736565645}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1206143290
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1206143288}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cc1001b5c086236448ec65b8b281724a, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Inverter
+  Children:
+  - {fileID: 1927218871}
+  CurrentState: 0
 --- !u!1 &1213957400
 GameObject:
   m_ObjectHideFlags: 0
@@ -5880,14 +5935,14 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1744531929}
   serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 75.8, y: 7, z: 21.3}
+  m_LocalRotation: {x: 0, y: 1, z: 0, w: 0}
+  m_LocalPosition: {x: 25.5, y: 7, z: 21.3}
   m_LocalScale: {x: 25, y: 0.1, z: 300}
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 415348317}
   m_Father: {fileID: 1198141097}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 180, z: 0}
 --- !u!65 &1744531931
 BoxCollider:
   m_ObjectHideFlags: 0
@@ -6687,6 +6742,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1918854722}
   m_CullTransparentMesh: 1
+--- !u!1 &1927218869
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1927218870}
+  - component: {fileID: 1927218871}
+  m_Layer: 0
+  m_Name: Grounded
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!4 &1927218870
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927218869}
+  serializedVersion: 2
+  m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1206143289}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1927218871
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1927218869}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fcb9080e31eefd144a69ac76ba47c1af, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Grounded
+  Children: []
+  CurrentState: 0
 --- !u!1 &1993167499
 GameObject:
   m_ObjectHideFlags: 0
@@ -7148,9 +7249,9 @@ MonoBehaviour:
   m_GameObject: {fileID: 2089702209}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: d856dabbcc4d9584d9f81066e478aa6b, type: 3}
+  m_Script: {fileID: 11500000, guid: 8f76240afbfb5d043bd9cc6e19c6c5db, type: 3}
   m_Name: 
-  m_EditorClassIdentifier: '::'
+  m_EditorClassIdentifier: Assembly-CSharp::CorrectLandingSpeed
   Children: []
   CurrentState: 0
 --- !u!1 &2103547376
@@ -7363,8 +7464,8 @@ Transform:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2112089631}
   serializedVersion: 2
-  m_LocalRotation: {x: -0, y: 0.65039223, z: -0, w: 0.75959855}
-  m_LocalPosition: {x: -536.81366, y: 265.9, z: 432.17664}
+  m_LocalRotation: {x: -0.118079305, y: -0.024775885, z: 0.0029470588, w: 0.9926907}
+  m_LocalPosition: {x: -597.6009, y: 187.96034, z: -876.8}
   m_LocalScale: {x: 1.5, y: 1.5, z: 1.5}
   m_ConstrainProportionsScale: 1
   m_Children:
@@ -7372,7 +7473,7 @@ Transform:
   - {fileID: 714047704}
   - {fileID: 330585546}
   m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 81.142, z: 0}
+  m_LocalEulerAnglesHint: {x: -13.55, y: -2.941, z: 0.69}
 --- !u!54 &2112089633
 Rigidbody:
   m_ObjectHideFlags: 0

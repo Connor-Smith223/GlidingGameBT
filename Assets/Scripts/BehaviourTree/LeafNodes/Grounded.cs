@@ -11,8 +11,7 @@ public class Grounded : Leaf
 
     public override State Activate()
     {
+        if (Blackboard.WheelContact) return State.Success;
         return State.Fail;
-
-        return CurrentState;
     }
 }

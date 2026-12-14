@@ -11,9 +11,11 @@ public class Stopped : Leaf
 
     public override State Activate()
     {
-        if (Blackboard.Speed < 0.1f)
+        if (Blackboard.Velocity.magnitude < 0.1f)
         {
             CurrentState = State.Success;
+
+            print("landed");
         }
         else
         {
