@@ -11,6 +11,7 @@ public class Brain : MonoBehaviour
 
     // Inputs
     [HideInInspector] public bool WheelContact;
+    [HideInInspector] public bool Landed;
     [HideInInspector] public float Altitude;
     [HideInInspector] public float Speed;
     [HideInInspector] public float RunwayAngleError;
