@@ -7064,7 +7064,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   SeedX: 9912.35
   SeedY: 525.15
-  MaxWindSpeed: 150
+  MaxWindSpeed: 50
 --- !u!1 &2072283282
 GameObject:
   m_ObjectHideFlags: 0
